@@ -1332,6 +1332,10 @@ begin
   SizeNames[5]:=sTByte;
 
   IntfScale:=Ini.ReadInteger('Interface', 'Scaling', 100);
+  if IntfScale < 75 then
+    IntfScale:=75
+  else if IntfScale > 200 then
+    IntfScale:=200;
 
   Result:=True;
 end;
